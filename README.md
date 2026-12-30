@@ -19,4 +19,6 @@ Bộ tài liệu hướng dẫn AI (Grok bot, Muse) làm video quảng bá sản
 
 ## Giấy phép
 
-Giữ mọi quyền. Xem [`LICENSE`](LICENSE).
+Copyright 2026 Nguyễn Quốc Tiến. Phát hành theo [Apache License 2.0](LICENSE).
+
+Riêng 2 ảnh `vi-du-...` trong `MEDIA-CALENDAR/` chỉ để tham khảo, không thuộc giấy phép này. Xem [`NOTICE`](NOTICE).
