@@ -1,4 +1,4 @@
-# Video POD Grok Bot
+# Video POD for Agents
 
 Bộ tài liệu hướng dẫn AI (Grok bot, Muse) làm video quảng bá sản phẩm POD: áo, poster, giấy gói quà, cốc, móc khóa và lịch xoắn.
 
