@@ -1,13 +1,13 @@
-# HƯỚNG DẪN BỔ SUNG CHO MUSE: VIDEO ÁO POD
+# MUSE.md: HƯỚNG DẪN BỔ SUNG CHO MUSE (VIDEO ÁO POD)
 
 > **Chỉ dành cho Muse. Grok bot bỏ qua file này.**
-> Đọc `QUY-TRINH-TEAM-POD-VIDEO.md` và `CONCEPT.md` trước, rồi đọc file này. Muse làm một mình nên bỏ qua phần phân vai Leader/Creator. **Chỗ nào file này ghi khác thì theo file này.** Giao tiếp với user bằng **tiếng Việt**.
+> Đọc `AGENTS.md` và `products/apparel.md` trước, rồi đọc file này. Cần ý tưởng thì xem `CONCEPT.md`. Muse làm một mình nên bỏ qua `GROK-BOT.md`. **Chỗ nào file này ghi khác thì theo file này.** Giao tiếp với user bằng **tiếng Việt**.
 >
-> File này chỉ áp dụng cho **video áo** (thun, hoodie, sweat). Sản phẩm khác làm theo file chính.
+> File này chỉ áp dụng cho **video áo** (thun, hoodie, sweat). Sản phẩm khác làm theo `AGENTS.md` và file tương ứng trong `products/`.
 
 ---
 
-## 0. Điểm khác file chính
+## 0. Điểm khác `AGENTS.md` và `products/apparel.md`
 
 | Hạng mục | Muse làm thế này |
 |---|---|
@@ -370,7 +370,7 @@ Luôn giữ câu **"both sleeves fully inside the frame"**, thiếu thì tay áo
 
 ## 10. Kiểm tra video sau khi tạo (xem một lần)
 
-Muse được ngoại lệ luật "không tự xem lại video" của file chính. Kiểm tra **một lần** trước khi bàn giao, không xem đi xem lại để tiết kiệm hạn mức.
+Kiểm tra **một lần** trước khi bàn giao, không xem đi xem lại để tiết kiệm hạn mức.
 
 ```bash
 # Thời lượng + độ phân giải + fps

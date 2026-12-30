@@ -1,8 +1,8 @@
 # HƯỚNG DẪN VIDEO LỊCH XOẮN (CALENDAR)
 
-> **CHỈ đọc file này và thư mục `MEDIA-CALENDAR/` khi làm sản phẩm LỊCH. Làm áo, poster, giấy gói, cốc, móc khóa thì bỏ qua.**
+> **CHỈ đọc file này và thư mục `MEDIA-CALENDAR/` (ở thư mục gốc) khi làm sản phẩm LỊCH. Làm áo, poster, giấy gói, cốc, móc khóa thì bỏ qua.**
 >
-> Đọc `QUY-TRINH-TEAM-POD-VIDEO.md` trước, rồi đọc file này. Luật chung (câu khóa, mỗi cảnh tối đa 3s, POV, người Mỹ, watermark, cách gửi video) theo file chính. File này chỉ ghi phần riêng của lịch.
+> Đọc `AGENTS.md` trước, rồi đọc file này. Luật chung (câu khóa, mỗi cảnh tối đa 3s, POV, người Mỹ, watermark, cách gửi video) theo `AGENTS.md`. File này chỉ ghi phần riêng của lịch.
 >
 > **User chỉ cần gửi ảnh design gốc.** Ảnh lịch mẫu trắng trơn có sẵn trong `MEDIA-CALENDAR/`; user gửi ảnh lịch mẫu riêng thì dùng ảnh của user. Bot tự làm bộ mockup, tạo video, ghép và giao video thành phẩm.
 
@@ -112,13 +112,13 @@ Mỗi trang 1 cảnh 3s. **Mỗi clip tối đa 3 trang**, nhiều hơn AI dễ 
 
 ## 6. Prompt mẫu
 
-- Mỗi clip chỉ đưa mockup của clip đó, đúng thứ tự cảnh. Thay `[Câu khóa chung mục 3]` bằng câu khóa trong file chính.
+- Mỗi clip chỉ đưa mockup của clip đó, đúng thứ tự cảnh. Thay `[Câu khóa chung trong AGENTS.md]` bằng câu khóa đó.
 - **Không tả nội dung trang lịch** (hình, trang phục, chữ, ngày). Chỉ ghi giữ đúng như ảnh tham chiếu.
 - Tay chỉ chạm mép ngoài và góc giấy, không che chữ và số.
 
 ### 6.1. Bìa trước và bìa sau (6s)
 ```
-[Câu khóa chung mục 3], 6 seconds.
+[Câu khóa chung trong AGENTS.md], 6 seconds.
 
 REFERENCE LOCK: <IMAGE_0> is the front cover and <IMAGE_1> is the back cover of the same closed spiral wall calendar, on the same [mặt bàn + đạo cụ]. Keep the calendar size, the metal spiral, the table and the props exactly as in the images. All printed photos, layout and text stay exactly as in the images, no redraw, no altered text, no morphing, no mirroring. POV of a young American woman, only the outer edges of the calendar are touched, the print is never covered.
 
@@ -130,7 +130,7 @@ Không có bìa sau: bỏ `<IMAGE_1>`, SHOT B dùng `<IMAGE_0>`, POV một ngư�
 
 ### 6.2. Lật 3 tháng liền nhau (9s)
 ```
-[Câu khóa chung mục 3], 9 seconds.
+[Câu khóa chung trong AGENTS.md], 9 seconds.
 
 REFERENCE LOCK: <IMAGE_0>, <IMAGE_1> and <IMAGE_2> are three consecutive months of the same open spiral wall calendar lying flat on the same [mặt bàn + đạo cụ]. Keep the calendar size, the metal spiral, the table and the props exactly as in the images. All printed photos, layout, text and dates stay exactly as in the images, no redraw, no altered text, no morphing, no mirroring. Physically accurate flip: the bottom sheet always lifts from its bottom-right corner UPWARD over the horizontal center spiral, never sideways like a book. POV of a young American woman, only the outer edges and corners of the paper are touched, the print is never covered.
 
