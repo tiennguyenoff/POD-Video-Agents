@@ -33,7 +33,7 @@ Cảnh trải phẳng hay sai nhất (sai màu, vẽ lại họa tiết, đầu 
 2. **Tạo phần còn lại 1 lần duy nhất** (khoảng 12s, từ cảnh gấp giấy tới cảnh kết), đưa đủ ảnh A, B, C. Các hard cut ghi trong prompt.
 3. **Ghép bằng hard cut**, đưa 2 đoạn về cùng kích thước và fps rồi nối:
 ```
-ffmpeg -i flat.mp4 -i rest.mp4 -filter_complex "[0:v]scale=1080:1920:flags=lanczos,fps=24,setsar=1[a];[1:v]scale=1080:1920:flags=lanczos,fps=24,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]" -map "[v]" -c:v libx264 -crf 16 -pix_fmt yuv420p final.mp4
+ffmpeg -i flat.mp4 -i rest.mp4 -filter_complex "[0:v]scale=720:1280,fps=24,setsar=1[a];[1:v]scale=720:1280,fps=24,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]" -map "[v]" -c:v libx264 -crf 16 -pix_fmt yuv420p final.mp4
 ```
 4. Cắt bớt đầu/cuối mỗi đoạn nếu có khung đứng hình (kiểm bằng `freezedetect`), đảm bảo tổng 15s. Màu 2 đoạn phải khớp nhau, không chỉnh màu để khớp; nếu lệch rõ thì tạo lại đoạn lệch.
 

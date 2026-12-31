@@ -58,7 +58,7 @@
 - **Mỗi cảnh phải dày hành động:** viết nhiều động tác nối nhau trong cùng một shot (áo 4–5, thể loại khác 2–3), tốc độ bình thường (không chậm, không “cinematic slow”). Áp dụng mọi thể loại (áo, poster, giấy gói). Đặc biệt áo dễ bị slow-motion nếu chỉ đi chậm / đứng vuốt một lần — phải đa dạng hành động + máy luôn chuyển động.
 - **Nhân vật luôn là người Mỹ (USA).** User luôn gửi người mẫu USA nên dùng đúng người mẫu trong mockup. Khi user không gửi người, hoặc bot phải tự tạo nhân vật (người phụ, bàn tay POV, người nhận quà...) thì mặc định là người Mỹ, tuyệt đối không phải người châu Á. Ghi "American" và mô tả ngoại hình người Mỹ trong prompt.
 - **Không ảo, không lỗi logic:** cảnh phải như đời thật, đồ vật đúng tỉ lệ và đúng công năng (dây dắt chó, chìa khóa, cách cầm nắm), động vật thật đúng giống, không biến dạng.
-- Khung dọc 9:16, xuất 1080×1920. **Thời lượng mặc định 15s; riêng poster luôn 18s, lịch theo số tháng user gửi**, chỉ đổi khi user dặn khác. Làm theo video mẫu (mục 4) thì theo nhịp cắt của video mẫu, ngoại lệ luật 3s mỗi cảnh.
+- Khung dọc 9:16, **video luôn 720p (720×1280), không upscale**, dù là sản phẩm nào. **Thời lượng mặc định 15s; riêng poster luôn 18s, lịch theo số tháng user gửi**, chỉ đổi khi user dặn khác. Làm theo video mẫu (mục 4) thì theo nhịp cắt của video mẫu, ngoại lệ luật 3s mỗi cảnh. Lịch xoắn cũng là ngoại lệ: mỗi source là một cảnh liền (xem `products/calendar.md`).
 - Không có khung hình đứng yên, chuyển động liên tục ngay từ khung đầu.
 - Mọi chỗ chuyển cảnh là hard cut, không hòa hình, không chồng hình.
 - **Cảnh POV không được có 3 hoặc 4 cánh tay / bàn tay** (vô lý với góc nhìn thứ nhất). Khi viết prompt chỉ ghi kiểu **"POV một người đang..."** / tiếng Anh **"POV of a person ...ing"**. **Không nhắc số tay** trong prompt: không viết "two hands", "one hand", "exactly two hands", "both hands", "2 tay", "1 tay" hay bất kỳ cách đếm tay nào. Nhắc số tay dễ làm AI sinh thêm cánh tay thứ 3 và 4.
@@ -75,7 +75,7 @@ Mỗi chỗ chuyển cảnh ghi: `Instant hard cut on a single frame, no dissolv
 
 - **Tạo 1 lần duy nhất cho cả video**, đưa đủ ảnh tham chiếu và prompt, các hard cut ghi ngay trong prompt. Không tạo từng đoạn rồi ghép, không dán hình in từng khung.
   - **Ngoại lệ:** cảnh trải phẳng giấy gói quà được tạo riêng rồi ghép (`products/gift-wrap.md`); áo 2 mặt, poster và lịch tạo nhiều source rồi ghép (xem file sản phẩm).
-- Ảnh chỉ đưa vào `reference_image_paths`, gọi trong prompt là `<IMAGE_0>`, `<IMAGE_1>`... theo đúng thứ tự. **Không dùng ảnh làm khung đầu hay khung cuối, không ghim keyframe** (`image_path`, `last_frame_path`), vì gây đứng hình 0,5–1s.
+- Ảnh chỉ đưa vào `reference_image_paths`, gọi trong prompt là `<IMAGE_0>`, `<IMAGE_1>`... theo đúng thứ tự. **Không dùng ảnh làm khung đầu hay khung cuối, không ghim keyframe** (`image_path`, `last_frame_path`), vì gây đứng hình 0,5–1s. **Ngoại lệ:** lịch xoắn được ghim khung đầu, giữa, cuối.
 - Nếu user dùng mã ảnh (ví dụ `@496bc922...`) trong prompt thì thay bằng `<IMAGE_n>` tương ứng, không đổi gì khác.
 - Báo lỗi "Aborted" thì gọi lại y nguyên. Bị chặn bởi bộ lọc an toàn thì rút gọn prompt 1 lần rồi thử lại.
 - Không ghi tên người thật hoặc người nổi tiếng. Tả bằng chi tiết nhìn thấy, hoặc ghi "exactly as in <IMAGE_n>".
@@ -84,7 +84,7 @@ Mỗi chỗ chuyển cảnh ghi: `Instant hard cut on a single frame, no dissolv
 - Chữ in phải chép đúng nguyên văn, giữ cả lỗi chính tả của design (ví dụ "dinasour"). Chữ dễ sai thì đánh vần (B-E-A-S-T-I-E).
 - Khóa số lượng chi tiết, ví dụ "exactly 3 signatures only", "exactly one bow". **Không khóa số tay** (xem mục 2).
 - **Độ phân giải tạo video: luôn chọn 720p**, không để mặc định 480p (mặc định dễ làm giấy gói bị nhòe).
-- **Upscale:** `ffmpeg -i in.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -crf 16 out.mp4`
+- **Không upscale video** ở bất kỳ bước nào, kể cả lúc ghép và lúc giao. Làm nét ảnh tham chiếu trước khi tạo video thì vẫn làm bình thường.
 
 **Chuẩn bị ảnh tham chiếu**
 - **Ảnh ngang ghép nhiều khung**: cắt riêng từng khung rồi làm nét `ffmpeg -i crop.png -vf scale=iw*2:ih*2:flags=lanczos,unsharp=5:5:1.0 sharp.png` trước khi đưa vào tạo video.
@@ -94,7 +94,7 @@ Mỗi chỗ chuyển cảnh ghi: `Instant hard cut on a single frame, no dissolv
 
 **Lệnh ghép 2 đoạn bằng hard cut:**
 ```
-ffmpeg -i s1.mp4 -i s2.mp4 -filter_complex "[0:v]scale=1080:1920:flags=lanczos,fps=24,setsar=1[a];[1:v]scale=1080:1920:flags=lanczos,fps=24,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]" -map "[v]" -c:v libx264 -crf 16 -pix_fmt yuv420p final.mp4
+ffmpeg -i s1.mp4 -i s2.mp4 -filter_complex "[0:v]scale=720:1280,fps=24,setsar=1[a];[1:v]scale=720:1280,fps=24,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]" -map "[v]" -c:v libx264 -crf 16 -pix_fmt yuv420p final.mp4
 ```
 
 **Cách viết prompt:** mọi cảnh viết như quay phim chuyên nghiệp, ghi rõ:
@@ -126,13 +126,13 @@ ffmpeg -i s1.mp4 -i s2.mp4 -filter_complex "[0:v]scale=1080:1920:flags=lanczos,f
 ---
 
 ## 6. Checklist chung khi viết prompt và dựng
-1. 9:16, 1080×1920, **đúng 15s** (poster 18s, lịch theo số tháng, hoặc theo brief), **đủ số cảnh** (áo từ 5, poster đúng 6, giấy gói từ 6), **mỗi cảnh tối đa 3s**, hard cut.
+1. 9:16, 720×1280 không upscale, **đúng 15s** (poster 18s, lịch theo số tháng, hoặc theo brief), **đủ số cảnh** (áo từ 5, poster đúng 6, giấy gói từ 6), **mỗi cảnh tối đa 3s**, hard cut.
 2. Có câu khóa chung ở mục 2: không xóa phông, không ám vàng/cam, không chỉnh màu, như quay điện thoại.
 3. Chính tả chữ in so với design, từng chữ cái.
 4. Đủ và đúng vị trí mọi chi tiết in. Không thêm chữ hay hình lạ, không lật gương, không đổi mặt trước và mặt sau.
 5. Ảnh tham chiếu: đã xoá watermark Gemini, ảnh crop và ảnh ghép nhiều khung đã cắt riêng và làm nét, ảnh áo đã làm mới tinh; tạo video ở 720p.
 6. Cảnh POV: viết "POV một người đang..." / "POV of a person ...ing", không nhắc số tay.
-7. Ghép source (nếu có): đã cắt 1–2s đầu mỗi source, cùng 1080×1920 và fps, tổng đúng thời lượng (áo 15s, poster 18s, lịch theo số tháng).
+7. Ghép source (nếu có): đã cắt 1–2s đầu mỗi source, cùng 720×1280 và fps, tổng đúng thời lượng (áo 15s, poster 18s, lịch theo số tháng).
 8. Checklist riêng ở cuối file sản phẩm.
 
 ---
@@ -144,7 +144,7 @@ ffmpeg -i s1.mp4 -i s2.mp4 -filter_complex "[0:v]scale=1080:1920:flags=lanczos,f
 | Video ám vàng / cam | "neutral white balance, no warm/yellow/orange tint", đổi sang ánh sáng ban ngày. |
 | Nền bị mờ | "no background blur, no bokeh, deep depth of field, sharp background". |
 | Chồng hình ở chuyển cảnh | "instant hard cut on a single frame, no morphing between shots". |
-| Đứng hình | Không ghim keyframe, thêm câu "continuous motion from the very first frame". |
+| Đứng hình | Không ghim keyframe (trừ lịch xoắn), thêm câu "continuous motion from the very first frame". |
 | Thừa tay / 3–4 cánh tay trong cảnh POV | Viết "POV một người đang..." / "POV of a person ...ing", không nhắc số tay (không viết "two hands", "one hand", "exactly two hands", "both hands"). Thấy thừa tay thì sửa theo số lần cho phép của từng loại AI. |
 | Watermark Gemini (ngôi sao 4 cánh, nhãn "AI") lọt vào video | Xoá bằng ffmpeg `delogo` hoặc inpaint ở mọi ảnh mockup và ảnh cắt trước khi dùng làm tham chiếu; không coi là design. |
 | Nhân vật ra người châu Á | Ghi "American man/woman" kèm ngoại hình người Mỹ ở từng cảnh. |

@@ -69,7 +69,7 @@ SHOT 5 (12–15s, back): Medium shot from behind and slightly to the side, he wa
 
 ## 8. Áo 2 mặt tạo nhiều source rồi ghép
 - Nếu tạo nhiều source rồi ghép, **cắt bỏ 1–2 giây đầu của mỗi source** rồi mới ghép, để nhân vật không bị khựng và bối cảnh không lặp lại hành động.
-- Tổng sau khi ghép đúng 15s. Ghép bằng hard cut, đưa các đoạn về cùng 1080×1920 và cùng fps.
+- Tổng sau khi ghép đúng 15s. Ghép bằng hard cut, đưa các đoạn về cùng 720×1280 và cùng fps.
 - **Áo 1 mặt:** ưu tiên tạo 1 lần duy nhất 15s, không tách source rồi ghép.
 - Ví dụ cắt 1,5s đầu: `ffmpeg -ss 1.5 -i src1.mp4 -c:v libx264 -crf 16 -an s1.mp4`, rồi nối bằng lệnh ghép ở mục 3 của `AGENTS.md`.
 
